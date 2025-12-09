@@ -1,12 +1,9 @@
 from django import forms
-from .models import Customer
+
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 
-class CustomerForm(forms.ModelForm):
-    class Meta:
-        model = Customer
-        fields = ['phone_number', 'address', 'email_verified']
+
 
 class SignUpForm(UserCreationForm):
     phone_number = forms.CharField(max_length=15, required=False)
