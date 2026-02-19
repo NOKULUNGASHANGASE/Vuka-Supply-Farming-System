@@ -8,11 +8,23 @@ from django.contrib import messages
 from Vukaitems import emailing
 from django.http import HttpResponse
 from django.db import IntegrityError
+from Store.models  import Product
 
 
 
 def home(request):
-   return render(request, 'Vukaitems/home.html')
+   products = Product.objects.all().filter(is_available=True).prefetch_related('variations')
+   
+   print(f"Number of products: {products.count()}")  # Debug line
+   for product in products:
+        print(f"Product: {product.Product_name}")
+   
+   
+   context = {
+     'products' : products,
+   }
+   
+   return render(request, 'Vukaitems/home.html', context)
 
 @login_required
 def register_customer(request):

@@ -25,4 +25,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('Vukaitems/', include(('Vukaitems.urls', 'Vukaitems'), namespace='Vukaitems')),
+    path('', include('Store.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
